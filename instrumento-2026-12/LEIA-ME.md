@@ -65,7 +65,9 @@ entra na medida. A chamada pela OpenRouter usa `fetch`, e não a biblioteca
 LangChain.
 
 **Os adaptadores não foram o código que gerou os dados publicados.** Eles existem
-para a geração poder ser repetida sem a infraestrutura privada.
+para a geração poder ser repetida sem a infraestrutura privada. Em 12/12/2026
+eles geraram dois grafos com chamadas reais, como ensaio:
+[`teste-dos-adaptadores-2026-12-12/`](teste-dos-adaptadores-2026-12-12/LEIA-ME.md).
 
 **O corpus do especialista.** Os grafos de comportamento do CTAT/Mathtutor são
 material de terceiros. Nenhum arquivo deles entra no espelho. O arquivo
@@ -128,6 +130,10 @@ US$ 5 na OpenRouter (segundo juiz, que parou no teto de custo antes do fim).
 3. Os documentos espelhados citam arquivos da plataforma que não são publicados.
    Esses links aparecem quebrados aqui, de propósito, e a verificação de links
    os conta à parte.
-4. Os adaptadores foram conferidos por teste, contra a configuração que o código
-   da plataforma produziu, e sem chamada real aos provedores. Uma geração feita
-   por eles ainda não foi comparada com uma feita pela plataforma.
+4. Os adaptadores foram conferidos de dois jeitos: por teste, contra a
+   configuração que o código da plataforma produziu, e por duas gerações reais
+   em 12/12/2026, uma pela OpenRouter e uma pela Anthropic, no mesmo problema
+   (veja [`teste-dos-adaptadores-2026-12-12/`](teste-dos-adaptadores-2026-12-12/LEIA-ME.md)).
+   As duas terminaram sem erro e ficaram perto das réplicas da rodada. Isso
+   mostra que o caminho funciona. Não é uma comparação estatística entre o
+   adaptador e a plataforma.
