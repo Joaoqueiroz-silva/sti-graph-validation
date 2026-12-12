@@ -21,8 +21,16 @@ Consulta realizada em 20 de agosto de 2026:
    - 6.18: <https://mathtutor.web.cmu.edu/tutors/packages/6.18%20HTML/>
    - 6.19: <https://mathtutor.web.cmu.edu/tutors/packages/6.19%20HTML/>
    - 6.20: <https://mathtutor.web.cmu.edu/tutors/packages/6.20%20HTML/>
+   - 6.27: <https://mathtutor.web.cmu.edu/tutors/packages/6.27%20HTML/> (os arquivos **não** estão neste repositório; ver a nota a seguir)
+   - 7.15: <https://mathtutor.web.cmu.edu/tutors/packages/7.15%20HTML/> (os arquivos **não** estão neste repositório; ver a nota a seguir)
    - 7.12: <https://mathtutor.web.cmu.edu/tutors/packages/7.12%20HTML/>
    - 8.12: <https://mathtutor.web.cmu.edu/tutors/packages/8.12%20HTML/>
+
+Os pacotes 6.27 e 7.15 entraram na rodada de 12/12/2026. Seus arquivos não foram
+incluídos neste repositório: estão identificados por caminho, tamanho e SHA-256
+em [`instrumento-2026-12/CORPUS.sha256`](instrumento-2026-12/CORPUS.sha256). Os
+dois endereços acima seguem o padrão dos demais pacotes e não foram consultados
+de novo em 12/12/2026; a rodada leu uma cópia local obtida em agosto de 2026.
 
 Os URLs Mathtutor identificam a fonte técnica observada; eles não são
 snapshots imutáveis nem constituem uma licença. Os hashes e as comparações

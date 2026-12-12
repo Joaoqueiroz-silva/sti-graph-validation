@@ -42,9 +42,26 @@ function isExternal(target) {
 const ehFiguraExterna = (arquivoRelativo, alvo) =>
   arquivoRelativo.startsWith("artigo/") && /(^|\/)figs\//.test(alvo);
 
+/**
+ * EXCEÇÃO DECLARADA (2026-12-12). Os `.md` em `instrumento-2026-12/backend/` e
+ * `instrumento-2026-12/docs/` são ESPELHO byte a byte do repositório da
+ * plataforma (scripts/espelhar-instrumento.mjs): não podem ser editados aqui.
+ * Eles citam arquivos da plataforma que não são publicados de propósito: a
+ * infraestrutura de acesso a modelo, o frontend, o corpus do especialista e o
+ * catálogo de pacotes não instalados. Esses links são esperados como ausentes.
+ *
+ * A exceção vale só para arquivos DENTRO do espelho. As ausências são CONTADAS e
+ * devolvidas em `espelhoDeclarado`. O texto próprio deste repositório sobre o
+ * instrumento (`instrumento-2026-12/LEIA-ME.md`) continua sendo cobrado.
+ */
+const ehEspelhoDoInstrumento = (arquivoRelativo) =>
+  arquivoRelativo.startsWith("instrumento-2026-12/backend/") ||
+  arquivoRelativo.startsWith("instrumento-2026-12/docs/");
+
 export function checkLocalLinks({ root = REPO } = {}) {
   const broken = [];
   const externasDeclaradas = [];
+  const espelhoDeclarado = [];
   const caminhosEmProsa = [];
   const historicosDeclarados = [];
   const removidosDeclarados = [];
@@ -93,10 +110,12 @@ export function checkLocalLinks({ root = REPO } = {}) {
         : path.resolve(path.dirname(file), target);
       if (!fs.existsSync(absolute)) {
         const rel = path.relative(root, file);
-        (ehFiguraExterna(rel, target) ? externasDeclaradas : broken).push({
-          file: rel,
-          target: raw,
-        });
+        const destino = ehFiguraExterna(rel, target)
+          ? externasDeclaradas
+          : ehEspelhoDoInstrumento(rel)
+            ? espelhoDeclarado
+            : broken;
+        destino.push({ file: rel, target: raw });
       }
     }
     for (const alvo of prosa) {
@@ -126,6 +145,10 @@ export function checkLocalLinks({ root = REPO } = {}) {
       // ausência é esperada e fica CONTADA à parte, nunca somada a zero.
       if (body.includes("DOCUMENTO HISTÓRICO")) { historicosDeclarados.push({ file: path.relative(root, file), target: alvo }); continue; }
       const rel = path.relative(root, file);
+      if (ehEspelhoDoInstrumento(rel)) {
+        espelhoDeclarado.push({ file: rel, target: alvo });
+        continue;
+      }
       caminhosEmProsa.push({ file: rel, target: alvo });
     }
   }
@@ -141,6 +164,7 @@ export function checkLocalLinks({ root = REPO } = {}) {
     markdownLinksChecked: links,
     filesChecked: walk(root).length,
     externasDeclaradas: externasDeclaradas.length,
+    espelhoDeclarado: espelhoDeclarado.length,
     caminhosEmProsaQuebrados: caminhosEmProsa.length,
     historicosDeclarados: historicosDeclarados.length,
     removidosDeclarados: removidosDeclarados.length,

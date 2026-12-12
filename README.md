@@ -24,6 +24,15 @@ principal:** 5 conjuntos · 105 problemas de referência · 2 configurações ·
 chamadas ≈ US$ 22. O conjunto 7.12, com 18 problemas, foi materializado e
 preservado, mas ficou fora da análise principal.
 
+> [!IMPORTANT]
+> **Rodada de 12/12/2026.** A comparação entre seis modelos equivalentes, medida
+> com o instrumento corrigido (Emendas 6 a 8 do pré-registro), está em
+> [`resultados/modelos-equivalentes-2026-12-12/`](resultados/modelos-equivalentes-2026-12-12/LEIA-ME.md),
+> e o instrumento que a mediu em [`instrumento-2026-12/`](instrumento-2026-12/LEIA-ME.md).
+> Por decisão registrada na Emenda 8, ela passa a ser a base da análise. O
+> manuscrito v0.7 em `artigo/` e o restante deste README descrevem a análise de
+> agosto, que fica como histórico até o manuscrito ser reescrito.
+
 > [!CAUTION]
 > A presença técnica do corpus neste repositório não concede licença para
 > reutilizá-lo. A MIT cobre somente o código original. Leia
@@ -41,6 +50,12 @@ Nenhum deles exige chave de API: todas as análises consomem dados já coletados
 npm ci
 npm run verify:offline                            # testes + resultados + hashes + privacidade
 node analysis/bancada-v2/consolidar-corpora.mjs   # imprime a tabela-mestra sem alterar arquivos
+```
+
+**A rodada de 12/12/2026** tem a própria conferência, também sem chave de API:
+
+```bash
+npm run rodada-2026-12:verify   # hashes dos dados e reanálise idêntica, byte a byte
 ```
 
 Os comandos de análise são **somente leitura**: não alteram nada no repositório.
@@ -115,8 +130,9 @@ quando `--reference-summary <arquivo>` é informado explicitamente.
 | `analysis/bancada-v2/` | A régua de comparação e as análises que geram as tabelas |
 | `analysis/validacao-v2/` | A leitura do `.brd` e a carga da referência |
 | `producao/` | Espelho byte a byte dos agentes que geraram os grafos, com manifesto SHA-256 |
+| `instrumento-2026-12/` | Instrumento da rodada de 12/12/2026: espelho byte a byte do código que mediu e do sistema medido, adaptadores públicos no lugar da infraestrutura privada, pré-registro com as Emendas 1 a 8 |
 | `docs/` | Pré-registros, auditoria, guia metodológico e catálogo dos pacotes |
-| `__tests__/` | 540 testes: régua, multiplicidade, coerência algébrica, contrafactual R0–R3, invariantes, preflight de recoleta, anti-vazamento e simetria |
+| `__tests__/` | 564 testes: régua, multiplicidade, coerência algébrica, contrafactual R0–R3, invariantes, preflight de recoleta, anti-vazamento e simetria |
 | `scripts/` | Coleta, materialização e verificação do espelho |
 | `cases/`, `battery/`, `protocol/`, `production-fidelity/`, `config/`, `answer-key/` | Fontes de referência, derivados, fixtures e protocolos; não confundir com resultados nem com código MIT |
 
@@ -138,6 +154,7 @@ Ficam na raiz porque a suíte e as análises os importam por caminho relativo.
 
 | Pasta | Papel |
 |---|---|
+| `modelos-equivalentes-2026-12-12/` | **Base da análise a partir de 12/12/2026**: seis modelos equivalentes, 98 problemas, Q1 a Q5, com o instrumento das Emendas 6 a 8 |
 | `rodada4-interface-fixa-2026-08-15/` | Corpus 6.17 **com** a interface do CTAT entregue aos agentes |
 | `rodada3-passos-livres-2026-08-15/` | O mesmo corpus **sem** a interface — o contraste que mede o efeito dela |
 | `bloco1-mathtutor-2026-08-16/` | Corpora 6.18, 6.19, 6.20, 8.12 (e 7.12, congelado fora da análise) |
