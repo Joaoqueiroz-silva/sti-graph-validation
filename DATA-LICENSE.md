@@ -51,6 +51,14 @@ Há seis conjuntos materializados no repositório: 6.17, 6.18, 6.19, 6.20,
 principal do artigo; o conjunto 7.12, com 18 problemas, foi materializado e
 preservado, mas não entrou nessa análise.
 
+A rodada de 12/12/2026 usa também os pacotes 6.27 e 7.15. Os arquivos desses dois
+pacotes **não foram incluídos** neste repositório: eles estão apenas
+identificados, por caminho, tamanho e SHA-256, em
+[`instrumento-2026-12/CORPUS.sha256`](instrumento-2026-12/CORPUS.sha256). Os
+registros da rodada em `resultados/modelos-equivalentes-2026-12-12/` reproduzem
+enunciados, respostas e mensagens desses pacotes, na medida necessária para
+conferir as métricas, e ficam sob a mesma pendência de autorização dos demais.
+
 Os materiais cujo estado de direitos exige atenção incluem, sem se limitar a:
 
 - `cases/ctat-*/`;

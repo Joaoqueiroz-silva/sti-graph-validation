@@ -4,6 +4,15 @@ Uma pasta por rodada. As do experimento do artigo estão marcadas como
 **vigentes**; as demais ficam por serem referência citada ou fixture da suíte de
 testes. O ponto de entrada do repositório é o [`README.md`](../README.md) da raiz.
 
+## Base da análise a partir de 12/12/2026
+
+| Pasta | O que contém |
+|---|---|
+| [`modelos-equivalentes-2026-12-12/`](modelos-equivalentes-2026-12-12/LEIA-ME.md) | Seis modelos equivalentes nos mesmos problemas, com o instrumento corrigido (Emendas 6 a 8): 36 grupos, 98 problemas, 1.212 gerações, Q1 a Q5. Traz os dados, os vereditos dos dois juízes do Q5 e as tabelas, e se confere com `npm run rodada-2026-12:verify` |
+
+Por decisão registrada na Emenda 8 do pré-registro, as pastas abaixo ficam como
+histórico: foram medidas com o instrumento anterior à Emenda 6.
+
 ## Vigentes — o experimento do artigo (5 corpora, 105 problemas, 630 grafos)
 
 | Pasta | O que contém |
